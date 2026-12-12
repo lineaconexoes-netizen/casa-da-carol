@@ -652,8 +652,8 @@ function V_funcionarias(){const[y,m]=funcMonth.split('-').map(Number);const nd=n
    ${[...dias].reverse().map(d=>{const r=reg(d)||{};const mi=minutos(r);return`<tr><td class="n">${DIA[parse(d).getDay()].slice(0,3)} ${fmtShort(d)}</td>${PONTO.map(([k])=>`<td class="num">${r[k]||'–'}</td>`).join('')}<td class="num"><b>${mi!=null?fmtH(mi):(r.nota?esc(r.nota):'–')}</b></td><td>${r.dormiu?'sim':''}</td><td><button class="icon-btn" data-act="pontoedit" data-extra="${d}">editar</button></td></tr>`}).join('')}</table></div>`:'<p class="empty">Os dias úteis do mês aparecem aqui conforme forem passando.</p>'}</section>`}
 
 const SK={
- inicioTret:'2026-11-02',
- hq:{inicio:'2026-11-26',fim:'2027-02-26',pausaAte:'2027-04-26',rosto:[2,5]},
+ inicioTret:'2026-12-14',
+ hq:{inicio:'2026-12-14',fim:'2027-03-14',pausaAte:'2027-05-14',rosto:[2,5]},
  manha:[['Bioderma Sensibio H2O','Limpeza leve. Se acordar muito oleosa, usar o Darrow Actine.'],
   ['Melano CC ou Medicube Deep Vita C Capsule Cream','Vitamina C. Um dos dois, nunca os dois juntos. O Deep Vita C é creme e já hidrata: pule o passo 5.'],
   ['Glow Recipe Watermelon Niacinamide','Opcional nos dias corridos.'],
@@ -671,7 +671,7 @@ const SK={
   'Exosome Shot':{passos:[['Medicube One Day Exosome Shot 7500','Pinica um pouco, é normal.'],['SKIN1004 Centella Ampoule',''],['La Roche-Posay Cicaplast Baume B5+','']],obs:'Nenhum ácido, retinoide, hidroquinona ou vitamina C nesta noite nem na manhã seguinte.'},
   'Recuperação':{passos:[['SKIN1004 Centella Ampoule',''],['Cetaphil Sérum Hidratante 48h',''],['Medicube Collagen Jelly Cream','Se a pele estiver irritada, trocar pelo Cicaplast.']],obs:'Terça e sexta: hidroquinona nas manchas antes destes passos. Domingo: máscara Medicube e Vasenol no final.'}},
  naoMisturar:['Tretinoína, Retinal Shot, ácidos, Exosome Shot e hidroquinona nunca na mesma noite. No rosto, a hidroquinona entra nas noites de recuperação de terça e sexta.','Nada oclusivo (Vasenol ou máscara) por cima da hidroquinona: aumenta a irritação.','Nunca usar tretinoína e Retinal Shot juntos. O Retinal é substituto, não complemento.','Vitamina C só de manhã, um produto de cada vez.','Começando agora com a tretinoína: só às segundas nas 2 primeiras semanas, depois incluir a quinta. Se estiver tolerando bem depois de um mês, dá para trocar o domingo por mais uma noite de retinoide.'],
- cuidados:['Hidroquinona 4%: ciclos de até 3 meses. Este vai de 26/11/2026 a 26/02/2027, depois pausa de 1 a 2 meses. O painel tira a hidroquinona da rotina sozinho durante a pausa.','Antes de começar, teste a hidroquinona numa área pequena por 2 dias. Pare se arder, avermelhar ou a pele escurecer, e mostre à dermatologista.','A tretinoína 0,1% é a concentração mais forte e precisa de receita. Siga a frequência do dermatologista, se for diferente desta.'],
+ cuidados:['Hidroquinona 4%: ciclos de até 3 meses. Este vai de 14/12/2026 a 14/03/2027, depois pausa de 1 a 2 meses. O painel tira a hidroquinona da rotina sozinho durante a pausa.','Antes de começar, teste a hidroquinona numa área pequena por 2 dias. Pare se arder, avermelhar ou a pele escurecer, e mostre à dermatologista.','A tretinoína 0,1% é a concentração mais forte e precisa de receita. Siga a frequência do dermatologista, se for diferente desta.'],
  axila:{semana:{0:'Perspirex',1:'Hidroquinona',2:'Glicólico',3:'Perspirex',4:'Hidroquinona',5:'Glicólico',6:'Hidratar'},
   noite:{'Perspirex':[['Perspirex (embalagem azul)','À noite, com a axila limpa e totalmente seca. Nada de aplicar logo depois do banho quente ou da depilação.'],['De manhã, lavar a axila','Depois, desodorante sem álcool e sem perfume, se quiser.']],
    'Hidroquinona':[['Axila limpa e totalmente seca','Sem depilar nas 24 horas antes e depois.'],['Hidroquinona 4% (EMS)','Camada fina. Sem desodorante à noite.'],['De manhã, lavar a axila','Depois, desodorante sem álcool e sem perfume.']],
@@ -711,7 +711,7 @@ function noiteModal(w){const hoje=parse(TODAY()).getDay();let d=new Date(parse(T
 function V_skincare(){const d=TODAY();const n=noiteDe(d);const b=SK.blocos[n.t];const ordem=[1,2,3,4,5,6,0];const hoje=parse(d).getDay();
   const nDia=w=>{const x=new Date(parse(d));x.setDate(x.getDate()+((w-hoje+7)%7));return noiteDe(iso(x))};
   const feitos=[...Array(7)].map((_,i)=>{const x=new Date();x.setDate(x.getDate()-i);const r=S.skin.find(z=>z.id===iso(x))||{};return(r.manha?1:0)+(r.noite?1:0)}).reduce((a,c)=>a+c,0);
-  return`<h2>Skincare</h2><p class="lead">A manhã é igual todo dia. À noite, os ativos se revezam pela semana para não irritar a pele. Rotina atualizada em 26/11/2026, com hidroquinona, máscara Medicube e Vasenol.</p>
+  return`<h2>Skincare</h2><p class="lead">A manhã é igual todo dia. À noite, os ativos se revezam pela semana para não irritar a pele. Rotina recomeçada em 14/12/2026, com hidroquinona, máscara Medicube e Vasenol.</p>
   <section class="card alerta"><h3>${ICONS.saude} Cuidados importantes</h3><p style="margin:0 0 8px"><b>${esc(hqStatus(d))}</b></p><ul class="items">${SK.cuidados.map(c=>`<li><span>${esc(c)}</span></li>`).join('')}</ul></section>
   <div class="grid" style="margin-top:14px">
    <section class="card"><h3>${ICONS.agenda} Hoje · ${DIA[hoje]}</h3>${skinHoje(d)}<button class="btn" data-act="noite" data-extra="${hoje}" style="margin-top:12px">Ver tratamento de hoje</button><p class="muted" style="margin:10px 0 0">${feitos} de 14 rotinas feitas nos últimos 7 dias.</p></section>
